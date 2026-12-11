@@ -17,7 +17,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@honeybadger-io/js": "^6.16.5",
+    "@honeybadger-io/js": "^6.17.4",
     "@honeybadger-io/vue": "^6.2.26",
     "bootstrap": "^5.3.9",
     "lux-design-system": "^7.17.1",
