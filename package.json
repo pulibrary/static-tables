@@ -55,5 +55,9 @@
       "eslint",
       "prettier --parser=typescript --write"
     ]
+  },
+  "overrides": {
+    "rolldown": "^1.2.19"
   }
+
 }
