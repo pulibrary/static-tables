@@ -41,7 +41,7 @@
     "prettier": "^3.9.9",
     "simple-git-hooks": "^2.11.1",
     "vitest": "^5.1.2",
-    "vue-eslint-parser": "^10.4.2"
+    "vue-eslint-parser": "^10.5.1"
   },
   "simple-git-hooks": {
     "pre-commit": "yarn lint-staged"
