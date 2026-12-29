@@ -1,7 +1,23 @@
 import { describe, test, expect } from 'vitest';
-import { sortByDate, sortByName } from './SortingUtilities';
+import { sortByColumn, sortByDate, sortByName } from './SortingUtilities';
 
 describe('SortingUtilities', () => {
+  describe('sortByColumn()', () => {
+    test('sorts by the requested column and preserves ties', () => {
+      const first = { Region: 'Africa', Title: 'Z' };
+      const second = { Region: 'Africa', Title: 'A' };
+      const third = { Region: 'Europe', Title: 'B' };
+      const rows = [third, first, second];
+
+      expect(rows.sort(sortByColumn('Region'))).toEqual([first, second, third]);
+      expect(rows.sort(sortByColumn('Title'))).toEqual([second, third, first]);
+    });
+    test('treats missing values as empty cells', () => {
+      const compare = sortByColumn('Region');
+      expect(compare({}, { Region: '' })).toBe(0);
+      expect(compare({ Region: 'Africa' }, {})).toBeGreaterThan(0);
+    });
+  });
   describe('sortByDate()', () => {
     test("it sorts using Marquand's date format", () => {
       const sortedData = [

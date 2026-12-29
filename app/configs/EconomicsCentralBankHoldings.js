@@ -1,3 +1,5 @@
+import { sortByColumn } from '../utilities/SortingUtilities.js';
+
 export default {
   data_columns: [
     ['Region', 'Region'],
@@ -32,6 +34,7 @@ export default {
       data_columns: ['Title']
     }
   ],
+  sorterMethod: sortByColumn('Region'),
   header_title: 'Economics Central Bank Holdings',
   page_title: 'Economics Central Bank Holdings',
   table_title: 'Browse Economics Central Bank Holdings',

@@ -132,6 +132,12 @@ describe('App', () => {
         expect(wrapper.find('.page-title').text()).toBe(
           'Economics Stock Exchange Holdings'
         );
+        const japan = { Country: 'Japan' };
+        const argentina = { Country: 'Argentina' };
+        const mexico = { Country: 'Mexico' };
+        expect(
+          [japan, argentina, mexico].sort(wrapper.vm.sorterMethod)
+        ).toEqual([argentina, japan, mexico]);
       });
       test('navigating to economics central bank holdings', () => {
         Object.defineProperty(window, 'location', {
@@ -143,6 +149,14 @@ describe('App', () => {
         expect(wrapper.find('.page-title').text()).toBe(
           'Economics Central Bank Holdings'
         );
+        const europe = { Region: 'Europe' };
+        const africa = { Region: 'Africa' };
+        const asia = { Region: 'Asia' };
+        expect([europe, africa, asia].sort(wrapper.vm.sorterMethod)).toEqual([
+          africa,
+          asia,
+          europe
+        ]);
       });
     });
   describe('Banner', () => {
