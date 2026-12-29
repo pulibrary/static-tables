@@ -17,6 +17,11 @@ export function sortByDate(a, b) {
   }
 }
 
+export function sortByColumn(column) {
+  const collator = new Intl.Collator('en');
+  return (a, b) => collator.compare(a[column] ?? '', b[column] ?? '');
+}
+
 export function sortByName(a, b) {
   const lastNameMatch = a.lname.localeCompare(b.lname);
   if (lastNameMatch != 0) {

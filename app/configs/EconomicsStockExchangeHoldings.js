@@ -1,3 +1,5 @@
+import { sortByColumn } from '../utilities/SortingUtilities.js';
+
 export default {
   data_columns: [
     ['Country', 'Country'],
@@ -25,6 +27,7 @@ export default {
       data_columns: ['Title']
     }
   ],
+  sorterMethod: sortByColumn('Country'),
   header_title: 'Economics Stock Exchange Holdings',
   page_title: 'Economics Stock Exchange Holdings',
   table_title: 'Browse Economics Company Directories',
