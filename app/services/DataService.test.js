@@ -1,9 +1,10 @@
 import { describe, test, expect, vi } from 'vitest';
 import Papa from 'papaparse';
+import { DataService } from './DataService.js';
 
 describe('DataService', () => {
   describe('fetchData()', () => {
-    test('it parses the data into the expected format', async () => {
+    test('it downloads CSV and passes parsed rows to the callback', () => {
       const expected = [
         {
           ID: '0',
@@ -45,16 +46,27 @@ describe('DataService', () => {
       const csv =
         "ID,Date,Auction House,City,Sale #,Name,Catalog\r\n0,19-Jan-00,Christie's East,New York,8337,American Vision: Painting and Decorative Arts,Christie's East-(Firm) Box 6\r\n1,21-Jan-00,Christie's,New York,9314,Important American Furniture,Christie's New York-3 Box 23\r\n2,21-Jan-00,Christie's,New York,9426,The Joseph and Bathsheba Pope Valuables Cabinet,Christie's New York-3 Box 23\r\n3,21-22-Jan-00,Sotheby's,New York,7420,Important Americana,Sotheby's New York-4 Box 35";
 
+      const url = 'https://example.org/catalogs.csv';
       const callback = vi.fn();
+      // Use the real parser with the fixture in place of a network download.
+      const parse = Papa.parse;
+      const download = vi
+        .spyOn(Papa, 'parse')
+        .mockImplementationOnce((_, options) =>
+          parse(csv, { ...options, download: false })
+        );
 
-      Papa.parse(csv, {
-        header: true,
-        complete: function (results) {
-          callback(results.data);
-        }
-      });
+      try {
+        DataService.fetchData(url, callback);
 
-      expect(callback).toBeCalledWith(expected);
+        expect(download).toHaveBeenCalledWith(
+          url,
+          expect.objectContaining({ download: true, header: true })
+        );
+        expect(callback).toHaveBeenCalledWith(expected);
+      } finally {
+        download.mockRestore();
+      }
     });
   });
 });
